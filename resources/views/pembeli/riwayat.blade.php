@@ -188,7 +188,7 @@
                             class="w-full sm:w-40 h-40 shrink-0 bg-cream rounded-xl overflow-hidden flex items-center justify-center border border-gray-100">
 
                             @if ($gambarProduk !== '')
-                                <img src="{{ asset('gambar_produk/' . basename($gambarProduk)) }}"
+                                <img src="{{ asset('storage/gambar_produk/' . basename($gambarProduk)) }}"
                                     alt="{{ $namaProduk }}" class="w-full h-full object-contain p-2"
                                     onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
 

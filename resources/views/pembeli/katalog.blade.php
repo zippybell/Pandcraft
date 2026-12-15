@@ -212,7 +212,7 @@
                             @endif
 
                             @if ($gambarProduk !== '')
-                                <img src="{{ asset('gambar_produk/' . basename($gambarProduk)) }}"
+                                <img src="{{ asset('storage/gambar_produk/' . basename($gambarProduk)) }}"
                                     alt="{{ $namaProduk }}" loading="lazy"
                                     class="product-image w-full h-full object-contain"
                                     onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">

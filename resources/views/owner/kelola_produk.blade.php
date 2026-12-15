@@ -320,7 +320,7 @@
                                         <div class="flex items-center gap-4">
 
                                             @if ($row->gambar)
-                                                <img src="{{ asset('gambar_produk/' . basename($row->gambar)) }}"
+                                                <img src="{{ asset('storage/gambar_produk/' . basename($row->gambar)) }}"
                                                     class="w-14 h-14 object-cover rounded-xl shadow-sm border border-gray-100"
                                                     alt="{{ $row->nama_produk }}" loading="lazy" decoding="async"
                                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">

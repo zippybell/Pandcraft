@@ -84,8 +84,8 @@ class ProdukController extends Controller
      */
     private function getImagePath(string $filename): string
     {
-        return public_path(
-            'gambar_produk/' . basename($filename)
+        return storage_path(
+            'app/public/gambar_produk/' . basename($filename)
         );
     }
 
@@ -144,11 +144,11 @@ class ProdukController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $folderGambar = public_path('gambar_produk');
+        $folderGambar = storage_path('app/public/gambar_produk');
 
         if (!File::exists($folderGambar)) {
-            File::makeDirectory($folderGambar, 0755, true);
-        }
+                File::makeDirectory($folderGambar, 0775, true);
+            }
 
         if (!File::isDirectory($folderGambar) || !is_writable($folderGambar)) {
             throw new \RuntimeException(
