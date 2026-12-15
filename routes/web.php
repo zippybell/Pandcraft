@@ -179,3 +179,13 @@ Route::middleware('role:admin,pemilik')->group(function () {
     Route::get('/admin/detail-pesanan/{id}', [PesananController::class, 'detail']);
 
 });
+
+// Route Gambar
+Route::get('/storage/gambar_produk/{filename}', function (string $filename) {
+    $safeName = basename($filename);
+    $path = storage_path('app/public/gambar_produk/' . $safeName);
+
+    abort_unless(is_file($path), 404);
+
+    return response()->file($path);
+})->where('filename', '[A-Za-z0-9._-]+');
