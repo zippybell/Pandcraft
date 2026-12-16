@@ -212,11 +212,10 @@
                             @endif
 
                             @if ($gambarProduk !== '')
-                                <img src="{{ asset('storage/gambar_produk/' . basename($gambarProduk)) }}"
+                                <img src="{{ rtrim(config('filesystems.disks.s3.url'), '/') . '/gambar_produk/' . basename($gambarProduk) }}"
                                     alt="{{ $namaProduk }}" loading="lazy"
                                     class="product-image w-full h-full object-contain"
                                     onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-
                                 <div class="hidden flex-col items-center justify-center text-gray-400">
                                     <i class="fa-regular fa-image text-3xl mb-2"></i>
                                     <span class="text-[10px]">Foto tidak tersedia</span>

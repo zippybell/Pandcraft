@@ -6,8 +6,8 @@ use App\Models\Produk;
 use App\Traits\ActivityLogTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -78,94 +78,43 @@ class ProdukController extends Controller
             : 'owner.kelola_produk';
     }
 
-    /**
-     * Mendapatkan lokasi gambar berdasarkan nama file.
-     * basename mencegah manipulasi path.
-     */
-    private function getImagePath(string $filename): string
-    {
-        return storage_path(
-            'app/public/gambar_produk/' . basename($filename)
-        );
-    }
+    
 
     /**
      * Menyimpan gambar produk dengan nama acak.
      */
     private function uploadProductImage($file): string
     {
-        if (!$file || !$file->isValid()) {
-            throw new \RuntimeException(
-                'File gambar tidak valid atau gagal diunggah.'
-            );
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | PEMERIKSAAN MIME TYPE
-        |--------------------------------------------------------------------------
-        */
-
         $mimeType = $file->getMimeType();
 
         $allowedMimeTypes = [
             'image/jpeg' => 'jpg',
-            'image/png' => 'png',
-            'image/gif' => 'gif',
+            'image/png'  => 'png',
+            'image/gif'  => 'gif',
         ];
 
         if (!isset($allowedMimeTypes[$mimeType])) {
-            throw new \RuntimeException(
-                'Jenis file gambar tidak diperbolehkan.'
-            );
+            throw new \RuntimeException('Format gambar tidak didukung.');
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | PEMERIKSAAN ISI FILE GAMBAR
-        |--------------------------------------------------------------------------
-        */
-
-        $imageInfo = @getimagesize($file->getRealPath());
-
-        if (
-            $imageInfo === false ||
-            !isset($imageInfo['mime']) ||
-            $imageInfo['mime'] !== $mimeType
-        ) {
-            throw new \RuntimeException(
-                'Isi file tidak sesuai dengan format gambar.'
-            );
+        if (@getimagesize($file->getRealPath()) === false) {
+            throw new \RuntimeException('File yang diunggah bukan gambar yang valid.');
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | PENYIMPANAN GAMBAR
-        |--------------------------------------------------------------------------
-        */
+        $namaFile = Str::random(40) . '.' . $allowedMimeTypes[$mimeType];
 
-        $folderGambar = storage_path('app/public/gambar_produk');
+        $stored = Storage::disk('s3')->putFileAs(
+            'gambar_produk',
+            $file,
+            $namaFile
+        );
 
-        if (!File::exists($folderGambar)) {
-                File::makeDirectory($folderGambar, 0775, true);
-            }
-
-        if (!File::isDirectory($folderGambar) || !is_writable($folderGambar)) {
-            throw new \RuntimeException(
-                'Folder penyimpanan gambar tidak tersedia.'
-            );
+        if (!$stored) {
+            throw new \RuntimeException('Gagal mengunggah gambar ke penyimpanan cloud.');
         }
-
-        // Nama file acak dan ekstensi ditentukan server.
-        $namaFile = Str::random(40)
-            . '.'
-            . $allowedMimeTypes[$mimeType];
-
-        $file->move($folderGambar, $namaFile);
 
         return $namaFile;
     }
-
     /**
      * Menghapus gambar produk jika file tersedia.
      */
@@ -175,11 +124,9 @@ class ProdukController extends Controller
             return;
         }
 
-        $path = $this->getImagePath($filename);
-
-        if (File::exists($path) && File::isFile($path)) {
-            File::delete($path);
-        }
+        Storage::disk('s3')->delete(
+            'gambar_produk/' . basename($filename)
+        );
     }
 
     /**

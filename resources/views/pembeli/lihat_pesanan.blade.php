@@ -127,7 +127,7 @@
                             class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 border border-gray-100 rounded-lg overflow-hidden bg-gray-50 flex items-center justify-center p-2">
 
                             @if (!empty($row->gambar))
-                                <img src="{{ asset('storage/gambar_produk/' . $row->gambar) }}"
+                                <img src="{{ rtrim(config('filesystems.disks.s3.url'), '/') . '/gambar_produk/' . basename($row->gambar) }}"
                                     class="w-full h-full object-contain mix-blend-multiply"
                                     alt="{{ $row->nama_produk }}" loading="lazy">
                             @else

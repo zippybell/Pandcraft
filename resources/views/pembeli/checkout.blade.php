@@ -184,7 +184,8 @@
             <div class="flex items-center gap-4 mb-4">
 
                 @if (!empty($produk->gambar))
-                    <img src="{{ asset('storage/gambar_produk/' . $produk->gambar) }}" alt="{{ $produk->nama_produk }}"
+                    <img src="{{ rtrim(config('filesystems.disks.s3.url'), '/') . '/gambar_produk/' . basename($produk->gambar) }}"
+                        alt="{{ $produk->nama_produk }}"
                         class="w-20 h-20 object-cover rounded shadow-sm">
                 @else
                     <div class="w-20 h-20 bg-gray-100 rounded shadow-sm flex items-center justify-center text-gray-400">

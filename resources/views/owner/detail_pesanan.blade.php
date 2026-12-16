@@ -88,7 +88,8 @@
 
                     <div
                         class="w-full sm:w-32 h-32 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden shrink-0">
-                        <img src="{{ asset('gambar_produk/' . $data->gambar) }}" alt="{{ $data->nama_produk }}"
+                        <img src="{{ rtrim(config('filesystems.disks.s3.url'), '/') . '/gambar_produk/' . basename($data->gambar) }}"
+                            alt="{{ $data->nama_produk }}"
                             class="w-full h-full object-cover">
                     </div>
 

@@ -79,8 +79,9 @@
                 class="bg-white rounded-xl shadow-sm p-5 flex items-center justify-center min-h-[300px] md:min-h-[390px]">
 
                 @if (!empty($produk->gambar))
-                    <img src="{{ asset('storage/gambar_produk/' . $produk->gambar) }}"
-                        class="w-full h-[260px] md:h-[320px] object-contain" alt="{{ $produk->nama_produk }}"
+                    <img src="{{ rtrim(config('filesystems.disks.s3.url'), '/') . '/gambar_produk/' . basename($produk->gambar) }}"
+                        class="w-full h-[260px] md:h-[320px] object-contain"
+                        alt="{{ $produk->nama_produk }}"
                         loading="lazy">
                 @else
                     <div class="flex flex-col items-center justify-center text-gray-300">
